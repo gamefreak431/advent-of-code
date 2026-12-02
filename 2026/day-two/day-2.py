@@ -9,6 +9,9 @@ test_input = "roygbv"  # answer is 11
 
 def distance_calculator(start_waypoint: str) -> int:
     def distance_between_waypoints(start: str, destination: str) -> int:
+        if start == destination:
+            return 6  # distance between same waypoints is 6 (full cycle)
+
         waypoint_pattern = ["r", "o", "y", "g", "b", "v"]
         start_index = waypoint_pattern.index(start)
         ordered_waypoints = (
@@ -22,7 +25,7 @@ def distance_calculator(start_waypoint: str) -> int:
         return distance_between_waypoints
 
     distance = 0
-    for instruction in test_input:
+    for instruction in puzzle_input:
         distance += distance_between_waypoints(start_waypoint, instruction)
         start_waypoint = instruction
     return distance

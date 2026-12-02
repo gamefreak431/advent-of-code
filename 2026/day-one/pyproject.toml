@@ -7,7 +7,9 @@ authors = [
     { name = "John McLeish", email = "mcleish.john@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "pandas>=3.1.2",
+]
 
 [project.scripts]
 day-one = "day_one:main"

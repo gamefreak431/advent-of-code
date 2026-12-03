@@ -2,6 +2,8 @@
 
 > Puzzle source: [Advent of Code 2026 — Day 1](https://adventofcode.com/2026/day/1)
 
+## Part One
+
 "So, you know how we've been having such bad weather?" The Elf's hat is almost blown off her head as she leads you further into the outskirts of the North Pole complex. "The planes haven't been able to fly for a while, which means we're getting quite low on supplies. If we don't get new parts soon, we won't have time to make all the **presents for Christmas**!"
 
 She leads you around a corner and toward a building you've never been inside. "Of course, we haven't always used planes." You almost trip over a long piece of metal as she slowly pushes open a rusty door on the side of the building. It takes your vision a few moments to adjust to the darkness; at first, all you can make out is dust and cobwebs.
@@ -49,3 +51,13 @@ Maybe there's a faster way to find what they're looking for: identify the **thre
 In this list, the three most common IDs are **`76`**, **`57`**, and **`43`**. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives **`186276`**.)
 
 Analyze your list of IDs. **What do you get if you multiply together the three IDs which appear most often?**
+
+## Part Two
+
+That worked perfectly! The Elves quickly locate all the contraptions, apparatuses, and gizmos they need.
+
+While they're loaded onto the train, you go to help the Elves looking for the remaining three types of things they need: **thingamabobs, thingamajigs, and screws**. One of the Elves vaguely recalls her grandfather complaining about how he had to walk all the way across the shed every time he needed a thingamajig, thingamabob, **or** a screw, since there were always so few containers of each.
+
+This time, you'll need to identify the **three least common** IDs in the list. In the example list above, the three least common IDs are `45`, `78`, and `55`; these multiply together to produce `193050`.
+
+Analyze your list of IDs again. **What do you get if you multiply together the three IDs which appear least often?**

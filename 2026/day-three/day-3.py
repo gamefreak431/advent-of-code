@@ -9,46 +9,38 @@ def test_file(test_number: int) -> list[str]:
         return file.read().splitlines()
 
 
-def count_trees_in_rows(input: list[str]) -> list[list[int]]:
-    forest = []
+def bool_forest(puzzle_input: list[str]) -> list[list[bool]]:
+    return [[land == "#" for land in row] for row in puzzle_input]
 
-    for row in input:
-        x_distance_to_next_tree = []
+
+def find_squares(bool_forest: list[list[bool]]) -> int:
+    squares = 0
+
+    for row_index, row in enumerate(bool_forest):
         distance_to_next_tree = 1
         tree_found = False
-        tree_found_index = 0
-
-        for land in row:
-            is_tree = land == "#"
-            x_distance_to_next_tree.append(0)
+        for col_index, is_tree in enumerate(row):
+            if not is_tree and not tree_found:
+                continue
 
             if is_tree and not tree_found:
                 tree_found = True
-                tree_found_index = len(x_distance_to_next_tree) - 1
+                continue
 
             if not is_tree and tree_found:
                 distance_to_next_tree += 1
-
-            if is_tree and tree_found:
-                x_distance_to_next_tree[tree_found_index] = distance_to_next_tree
-                tree_found_index = len(x_distance_to_next_tree) - 1
-                distance_to_next_tree = 1
-
-        forest.append(x_distance_to_next_tree)
-
-    return forest
-
-
-def count_squares(forest: list[list[int]]) -> int:
-    squares = 0
-
-    for row_index, row in enumerate(forest):
-        for col_index, distance in enumerate(row):
-            if distance == 0:
                 continue
+
             try:
-                if forest[row_index + distance][col_index] == distance:
+                is_square = (
+                    bool_forest[row_index + distance_to_next_tree][col_index]
+                    and bool_forest[row_index + distance_to_next_tree][
+                        col_index - distance_to_next_tree
+                    ]
+                )
+                if is_square:
                     squares += 1
+                distance_to_next_tree = 1
             except IndexError:
                 continue
 
@@ -62,16 +54,12 @@ test-input-2 = 2 Squares
 test-input-3 = 5 Squares
 test-input-4 = 30 Squares
 """
-test_input = test_file(2)
-test_forest = count_trees_in_rows(test_input)
-test_squares = count_squares(test_forest)
-print("Test:")
-for row in test_forest:
-    print(row)
-print(f"Squares: {test_squares}")
+test_input = test_file(3)
+test_forest = bool_forest(test_input)
+test_squares = find_squares(test_forest)
+print(f"Test: {test_squares}")
 
 # Part 1
-print("Part 1:")
-forest = count_trees_in_rows(puzzle_input)
-squares = count_squares(forest)
-print(f"Squares: {squares}")
+forest = bool_forest(puzzle_input)
+squares = find_squares(forest)
+print(f"Part 1: {squares}")

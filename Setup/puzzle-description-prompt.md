@@ -3,7 +3,7 @@
 Use this with Claude in Chrome, in a browser where you're logged in to Advent of Code. Replace `YEAR` and `DAY` in the URL, then paste the result into that day's `README.md`, below the title and puzzle source link.
 
 `````
-Go to https://adventofcode.com/YEAR/day/DAY and convert the puzzle description to Markdown. I'll paste it into a README file. Copy the text exactly: don't summarise, paraphrase, fix or shorten anything.
+Convert the puzzle description to Markdown. I'll paste it into a README file. Copy the text exactly: don't summarise, paraphrase, fix or shorten anything.
 
 What to include:
 - Every <article class="day-desc"> on the page. If I'm logged in and have solved Part One, there will be a second article for Part Two. Include it too, after Part One.

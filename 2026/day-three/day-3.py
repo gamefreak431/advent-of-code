@@ -62,7 +62,7 @@ test-input-2 = 2 Squares
 test-input-3 = 5 Squares
 test-input-4 = 30 Squares
 """
-test_input = test_file(3)
+test_input = test_file(2)
 test_forest = count_trees_in_rows(test_input)
 test_squares = count_squares(test_forest)
 print("Test:")
@@ -71,4 +71,7 @@ for row in test_forest:
 print(f"Squares: {test_squares}")
 
 # Part 1
-# print("Part 1:")
+print("Part 1:")
+forest = count_trees_in_rows(puzzle_input)
+squares = count_squares(forest)
+print(f"Squares: {squares}")

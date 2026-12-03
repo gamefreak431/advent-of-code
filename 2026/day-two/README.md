@@ -1,6 +1,6 @@
-   # Day 2: Fulminating Farmland
+# Day 2: Fulminating Farmland
 
-   > Puzzle source: [Advent of Code 2026 — Day 2](https://adventofcode.com/2026/day/2)
+> Puzzle source: [Advent of Code 2026 — Day 2](https://adventofcode.com/2026/day/2)
 
 ## Part One
 

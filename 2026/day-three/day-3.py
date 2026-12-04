@@ -20,11 +20,9 @@ def row_tree_index(row: list[bool]) -> list[list[int]]:
 def grid_find_squares(bool_forest: list[list[bool]]) -> int:
     squares = 0
 
-    for row_index in range(len(bool_forest)):
+    for row_index in range(len(bool_forest) - 1):
         if not any(bool_forest[row_index]):
             continue
-        if row_index == len(bool_forest) - 1:
-            break
 
         all_trees_in_row = row_tree_index(bool_forest[row_index])
 
@@ -55,31 +53,75 @@ def rotate_find_squares(bool_forest: list[list[bool]]) -> int:
 
         all_trees_in_row = row_tree_index(bool_forest[row_index])
 
+        for top in all_trees_in_row:
+            rows_below = len(bool_forest) - row_index - 1
+            while rows_below > 1:
+                for y_offset in range(1, rows_below):
+                    x_offset = rows_below - y_offset
+                    if top - x_offset < 0 or top + y_offset >= len(
+                        bool_forest[row_index]
+                    ):
+                        continue
+
+                    left = bool_forest[row_index + y_offset][top - x_offset]
+                    right = bool_forest[row_index + x_offset][top + y_offset]
+                    bottom = bool_forest[row_index + x_offset + y_offset][
+                        top + y_offset - x_offset
+                    ]
+                    is_square = left and right and bottom
+                    if is_square:
+                        squares += 1
+                rows_below -= 1
+
     return squares
 
 
 # Test
 """
-Part One
+Part One: Grid
 test-input-1 = 1 Square
 test-input-2 = 2 Squares
 test-input-3 = 5 Squares
 test-input-4 = 30 Squares
 
-Part Two
+Part Two: Rotate
 test-input-5 = 1 Square
 test-input-6 = 1 Square
 test-input-7 = 6 Squares
 test-input-8 = 6 Squares
 test-input-9 = 5 Squares
 """
-test_input = test_file(3)
-test_forest = bool_forest(test_input)
-test_squares_grid = grid_find_squares(test_forest)
-print(f"Test Grid: {test_squares_grid}")
 
+
+def test_part_one() -> None:
+    print("Part One: Grid")
+    tests = 4
+    offset = 1
+    for test in range(offset, offset + tests):
+        test_input = test_file(test)
+        test_forest = bool_forest(test_input)
+        test_squares_grid = grid_find_squares(test_forest)
+        print(f"Test {test}: {test_squares_grid}")
+
+
+def test_part_two() -> None:
+    print("Part Two: Rotate")
+    tests = 5
+    offset = 5
+    for test in range(offset, offset + tests):
+        test_input = test_file(test)
+        test_forest = bool_forest(test_input)
+        test_squares_grid = grid_find_squares(test_forest)
+        test_squares_rotate = rotate_find_squares(test_forest) + test_squares_grid
+        print(f"Test {test}: {test_squares_rotate}")
+
+
+test_part_one()
+test_part_two()
 
 # Part 1
 forest = bool_forest(puzzle_input)
-squares = grid_find_squares(forest)
-print(f"Part 1: {squares}")
+grid = grid_find_squares(forest)
+rotate = rotate_find_squares(forest) + grid
+print(f"Part 1: {grid}")
+print(f"Part 2: {rotate}")

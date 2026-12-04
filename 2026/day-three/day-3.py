@@ -13,7 +13,11 @@ def bool_forest(puzzle_input: list[str]) -> list[list[bool]]:
     return [[land == "#" for land in row] for row in puzzle_input]
 
 
-def find_squares(bool_forest: list[list[bool]]) -> int:
+def row_tree_index(row: list[bool]) -> list[list[int]]:
+    return [idx for idx, tree in enumerate(row) if tree]
+
+
+def grid_find_squares(bool_forest: list[list[bool]]) -> int:
     squares = 0
 
     for row_index in range(len(bool_forest)):
@@ -22,9 +26,7 @@ def find_squares(bool_forest: list[list[bool]]) -> int:
         if row_index == len(bool_forest) - 1:
             break
 
-        all_trees_in_row = [
-            idx for idx, tree in enumerate(bool_forest[row_index]) if tree
-        ]
+        all_trees_in_row = row_tree_index(bool_forest[row_index])
 
         for offset, outer_idx in enumerate(all_trees_in_row[:-1]):
             for inner_idx in all_trees_in_row[offset + 1 :]:
@@ -42,20 +44,42 @@ def find_squares(bool_forest: list[list[bool]]) -> int:
     return squares
 
 
+def rotate_find_squares(bool_forest: list[list[bool]]) -> int:
+    squares = 0
+
+    for row_index in range(len(bool_forest)):
+        if not any(bool_forest[row_index]):
+            continue
+        if row_index == len(bool_forest) - 1:
+            break
+
+        all_trees_in_row = row_tree_index(bool_forest[row_index])
+
+    return squares
+
+
 # Test
 """
+Part One
 test-input-1 = 1 Square
 test-input-2 = 2 Squares
 test-input-3 = 5 Squares
 test-input-4 = 30 Squares
+
+Part Two
+test-input-5 = 1 Square
+test-input-6 = 1 Square
+test-input-7 = 6 Squares
+test-input-8 = 6 Squares
+test-input-9 = 5 Squares
 """
 test_input = test_file(3)
 test_forest = bool_forest(test_input)
-test_squares = find_squares(test_forest)
-print(f"Test: {test_squares}")
+test_squares_grid = grid_find_squares(test_forest)
+print(f"Test Grid: {test_squares_grid}")
 
 
 # Part 1
 forest = bool_forest(puzzle_input)
-squares = find_squares(forest)
+squares = grid_find_squares(forest)
 print(f"Part 1: {squares}")
